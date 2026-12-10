@@ -51,3 +51,27 @@ export interface UserCount {
   total_users: number;
   per_role: Record<string, number>;
 }
+
+export interface Hari {
+  id: number
+  hari: string
+}
+
+export interface JadwalGuru {
+  id: number
+  nama_guru: string
+  kode_guru: string
+  hari_id: number
+  hari: Hari
+}
+
+export interface JadwalGuruPayload {
+  nama_guru: string
+  kode_guru: string
+  hari_id: number
+}
+
+export interface HariOption {
+  id: number
+  nama: string
+}

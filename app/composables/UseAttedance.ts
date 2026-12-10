@@ -96,6 +96,68 @@ const exportRecapBulanan = async (bulan?: string, tahun?: string) => {
     }
 };
 
+const exportRecapMingguan = async (
+    startDate: string,
+    endDate: string
+) => {
+    try {
+        const token = await getToken();
+
+        if (!startDate || !endDate || endDate < startDate) {
+            throw new Error("Rentang tanggal tidak valid.");
+        }
+
+        const params = new URLSearchParams({
+            type: "weekly",
+            start_date: startDate,
+            end_date: endDate
+        });
+
+        const endpoint =
+            `${apiUrl}/api/v1/admin/export-kehadiran-guru?${params.toString()}`;
+
+        console.log("Export periode mingguan:", {
+            start_date: startDate,
+            end_date: endDate
+        });
+
+        const response = await fetch(endpoint, {
+            method: "GET",
+            headers: {
+                Authorization: `Bearer ${token}`,
+                Accept: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            }
+        });
+
+        if (!response.ok) {
+            const errorData = await response.text();
+
+            console.error("Backend error:", errorData);
+
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `recap-mingguan-${startDate}-${endDate}.xlsx`;
+
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+
+        window.URL.revokeObjectURL(url);
+
+    } catch (error) {
+        console.error("Gagal export data:", error);
+        alert("Gagal mengunduh file recap mingguan. Silakan coba lagi.");
+        throw error;
+    }
+};
+
+
 const CountAllUser = async () => {
   const token = await getToken()
 
@@ -155,6 +217,7 @@ const CountAllUser = async () => {
     fetchAttendance,
     exportAttendance,
     exportRecapBulanan,
+    exportRecapMingguan,
     CountAllUser,
     updateAttendance,
     deleteAttendance

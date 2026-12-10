@@ -27,6 +27,7 @@
           <option value="guru">Guru</option>
           <option value="satpam">Satpam</option>
           <option value="ob">OB</option>
+          <option value="tata-usaha">Tata Usaha</option>
         </select>
       </div>
       <div class="sm:w-48">

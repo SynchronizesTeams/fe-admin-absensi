@@ -71,6 +71,7 @@
                   'bg-green-600': item.role === 'guru',
                   'bg-red-400': item.role === 'ob',
                   'bg-gray-500': item.role === 'satpam',
+                  'bg-yellow-500': item.role === 'tata-usaha',
                 }"
               >
                 {{ item.role }}
@@ -204,7 +205,6 @@ function goToPage(page: number) {
   currentPage.value = page;
 }
 
-// Reset to page 1 when search, role, or items per page changes
 watch(
   () => [props.search, props.role],
   () => {
